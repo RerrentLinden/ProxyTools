@@ -1,0 +1,34 @@
+# NAME: Apex
+# AUTHOR: RerrentLinden
+# REPO: https://github.com/RerrentLinden/ProxyTools
+# 用途：Apex Legends 及关联的 Respawn / EA / 反作弊 / AWS QoS 测速与 Steam 联机中继域名，配合游戏策略组使用（需排在 ProxyLite 之前，否则 amazonaws.com 会先命中 ProxyLite）。
+
+# Respawn / Apex Legends
+DOMAIN-SUFFIX,respawn.com
+DOMAIN-SUFFIX,playapex.com
+DOMAIN-SUFFIX,apexlegends.com
+DOMAIN-SUFFIX,projectapex.com
+
+# Apex AWS GameLift / NLB 数据中心 QoS 测速（qos-nlb-<region>-*.elb.<region>.amazonaws.com:7770）
+DOMAIN-KEYWORD,qos-nlb-
+
+# EA / Origin 账号、好友、实时消息与云存档
+DOMAIN-SUFFIX,ea.com
+DOMAIN-SUFFIX,tnt-ea.com
+DOMAIN-SUFFIX,eaplay.com
+DOMAIN-SUFFIX,eaaccess.com
+DOMAIN-SUFFIX,electronicarts.com
+DOMAIN-SUFFIX,eastore.com
+DOMAIN-SUFFIX,origin.com
+DOMAIN-SUFFIX,origin.tv
+DOMAIN,origin-a.akamaihd.net
+DOMAIN,eaassets-a.akamaihd.net
+DOMAIN,cloudsync-prod.s3.amazonaws.com
+
+# 反作弊（Easy Anti-Cheat；EA Anti-Cheat 位于 ea.com 下）
+DOMAIN-SUFFIX,eac-cdn.com
+DOMAIN-SUFFIX,easy.ac
+DOMAIN-SUFFIX,easyanticheat.net
+
+# Steam 版 Apex 联机入口（Steam 规则集未包含）
+DOMAIN-SUFFIX,steamserver.net
