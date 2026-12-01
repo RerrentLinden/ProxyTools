@@ -7,7 +7,7 @@
 | 文件 | 来源 |
 | --- | --- |
 | `Claude.yaml`、`Claude_No_Resolve.yaml` | 本仓库手写，两份内容相同（后者保留旧名称），测试检查与 `surge-rules/Claude.list` 一致 |
-| `AIOther.yaml` | 由 `surge-rules/AIOther.list` 整份生成 |
+| `AIOther.yaml`、`Apex.yaml` | 分别由 `surge-rules/AIOther.list`、`surge-rules/Apex.list` 整份生成 |
 | 其余 | [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 提交 `0b6897d`（2026-10-28）中 `rule/Clash/<名称>/<名称>_No_Resolve.yaml` 的快照，按 GPL-2.0 许可再分发，此后由本仓库维护 |
 
 快照直接收录上游的 Clash 版本，没有由 Surge 版转换：上游 Clash 版与 Surge 版并不完全相同（例如 Netflix、WeChat 的 Clash 版 IP 段少得多，Google、Telegram 的 Clash 版带 Windows 进程名）。`Apple.yaml` 对应上游 `Apple_No_Resolve.yaml`（不是 Surge 用的 `Apple_All`）。

@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.resolve(__dirname, "..");
-const FULL = ["AIOther"];
+const FULL = ["AIOther", "Apex"];
 const HANDWRITTEN = ["Claude", "Claude_No_Resolve"]; // 手写，由测试检查与 Claude.list 一致
 const MARKER = "# ===== ProxyTools 补充 =====";
 const MODIFIED = (name) => `# MODIFIED: 末尾「ProxyTools 补充」段由 surge-rules/${name}.list 同步，请勿直接修改`;

@@ -2,7 +2,7 @@
 
 ## 来源
 
-除 `Claude.list`、`AIOther.list` 外，均为 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 提交 `0b6897d`（2026-10-28）中 `rule/Surge/<名称>/<名称>.list` 的快照，按 GPL-2.0 许可再分发。之后由本仓库自行维护，不再跟随上游。
+除 `Claude.list`、`AIOther.list`、`Apex.list` 外，均为 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script) 提交 `0b6897d`（2026-10-28）中 `rule/Surge/<名称>/<名称>.list` 的快照，按 GPL-2.0 许可再分发。之后由本仓库自行维护，不再跟随上游。
 
 文件头保留上游的 `NAME`、`UPDATED`、`TOTAL` 等信息，另加 `SNAPSHOT` 行标明快照来源。本仓库补充的规则一律追加在文件末尾的「ProxyTools 补充」段，上游条目原样保留。
 
@@ -16,6 +16,7 @@
 | `HBO.list` | 原配置单规则 `discomax.com`（`max.com` 上游已有） |
 | `Claude.list` | 本仓库原有；2026-11-13 增加 `stripe.com`、`stripe.network`，使 Stripe 支付与风控走同一出口；2026-12-01 补全官方桌面端与生态域名（`claude.app`、`claude.site`、`claude.new`、`claude.dev`、`claudeacademy.com`、`claudepages.dev`、`claudestudio.com`、`antspace.dev`、`ant.dev`、`anthropic.team`、`chatbotclaude.com`、`modelcontextprotocol.io`）、人机验证与身份核验（`hcaptcha.com`、`challenges.cloudflare.com`、`turnstile.cloudflare.com`、`withpersona.com`）、支付风控/遥测/开关/客服（`stripecdn.com`、`statsig.com`、`featureassets.org`、`prodregistryv2.org`、`cdn.growthbook.io`、`intercomassets.com`）及 2026 新增官方 IPv4 段（`153.61.224.0/22`、`153.61.208.0/20`），精简冗余 `cdn.anthropic.com` 并将 `datadog` / `sift` 关键字收敛为精确条目 |
 | `AIOther.list` | 新建：Perplexity、LMArena、Kimi 国际版（kimi.ai、moonshot.ai）等没有独立规则集的 AI 服务 |
+| `Apex.list` | 新建：Apex Legends（Respawn / Apex 域名）、AWS GameLift / NLB QoS 测速（`qos-nlb-`）、EA / Origin、EAC 反作弊及 Steam 联机中继 `steamserver.net`；需排在 `ProxyLite` 之前，避免 `amazonaws.com` 先命中 `ProxyLite` |
 
 `podcasts.apple.com` 已被 `Apple_All_No_Resolve.list` 的 `DOMAIN-SUFFIX,apple.com` 覆盖，不再单列。
 
