@@ -22,40 +22,17 @@ payload:
   - DOMAIN-SUFFIX,chatbotclaude.com
   - DOMAIN-SUFFIX,modelcontextprotocol.io
 
-  # CDN and static assets
+  # CDN and static assets (Anthropic-dedicated hosts)
   - DOMAIN,servd-anthropic-website.b-cdn.net
   - DOMAIN,anthropic.com.cdn.cloudflare.net
 
-  # Auth, bot verification, identity and content
+  # Auth and content (Anthropic-dedicated hosts)
   - DOMAIN,anthropic.auth0.com
   - DOMAIN,anthropic-com.ghost.io
-  - DOMAIN-SUFFIX,hcaptcha.com
-  - DOMAIN-SUFFIX,challenges.cloudflare.com
-  - DOMAIN-SUFFIX,turnstile.cloudflare.com
-  - DOMAIN-SUFFIX,withpersona.com
 
-  # Monitoring, feature flags, telemetry and anti-fraud
-  - DOMAIN-SUFFIX,sentry.io
-  - DOMAIN-SUFFIX,statsig.com
-  - DOMAIN-SUFFIX,statsigapi.net
-  - DOMAIN-SUFFIX,featureassets.org
-  - DOMAIN-SUFFIX,prodregistryv2.org
-  - DOMAIN,cdn.growthbook.io
-  - DOMAIN,browser-intake-us5-datadoghq.com
-  - DOMAIN,http-intake.logs.us5.datadoghq.com
-  - DOMAIN-SUFFIX,sift.com
-  - DOMAIN-SUFFIX,siftscience.com
-
-  # Support and third-party widgets
-  - DOMAIN-SUFFIX,intercom.io
-  - DOMAIN-SUFFIX,intercomcdn.com
-  - DOMAIN-SUFFIX,intercomassets.com
-  - DOMAIN,cdn.usefathom.com
-
-  # Payments (Stripe checkout and fraud signals; keep on the same exit)
+  # Payments (Stripe checkout and fraud signals; keep both on the same exit)
   - DOMAIN-SUFFIX,stripe.com
   - DOMAIN-SUFFIX,stripe.network
-  - DOMAIN-SUFFIX,stripecdn.com
 
   # IP ranges and ASN fallback
   - IP-CIDR,160.79.104.0/21,no-resolve
