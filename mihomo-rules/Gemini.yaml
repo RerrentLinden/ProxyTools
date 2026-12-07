@@ -66,3 +66,6 @@ payload:
   - DOMAIN-SUFFIX,flow.google.com
   - DOMAIN-SUFFIX,opal.google
   - DOMAIN-SUFFIX,opal.google.com
+  # v2fly/google-deepmind 与 SukkaW 补充
+  - DOMAIN-SUFFIX,gemma.ai
+  - DOMAIN,daily-cloudcode-pa.sandbox.googleapis.com

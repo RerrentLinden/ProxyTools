@@ -20,4 +20,4 @@
 node tools/sync-mihomo-rules.js --write
 ```
 
-脚本会把该段同步到同名 yaml 的末尾，并在文件头加 `MODIFIED` 标记；测试检查两边是否一致。目前有补充的：`OpenAI`、`Copilot`、`Gemini`、`HBO`。
+脚本会把该段同步到同名 yaml 的末尾，并在文件头加 `MODIFIED` 标记；测试检查两边是否一致。目前有补充的：`OpenAI`、`Gemini`、`HBO`。（`Copilot.yaml` 因 `BE-3600` OpenClash 尚未移除引用而暂留，待路由器配置更新后删除。）
