@@ -10,6 +10,7 @@
 # TOTAL: 35
 # SNAPSHOT: blackmatrix7/ios_rule_script@0b6897d（2026-10-28 拉取，GPL-2.0），由 ProxyTools 自行维护
 # MODIFIED: 本仓库补充见文件末尾「ProxyTools 补充」，上方 TOTAL 只统计上游条目
+# CLEANED: 移除上游过时的 DigitalOcean/Vultr IP 与 ASN（24.199.123.28/32、64.23.132.171/32、AS20473）
 DOMAIN,browser-intake-datadoghq.com
 DOMAIN,chat.openai.com.cdn.cloudflare.net
 DOMAIN,openai-api.arkoselabs.com
@@ -42,11 +43,24 @@ DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,stripe.com
 DOMAIN-SUFFIX,turn.livekit.cloud
 DOMAIN-KEYWORD,openai
-IP-CIDR,24.199.123.28/32,no-resolve
-IP-CIDR,64.23.132.171/32,no-resolve
-IP-ASN,20473,no-resolve
 
 # ===== ProxyTools 补充 =====
 # 原配置单规则
 DOMAIN-SUFFIX,chatgpt.site
 DOMAIN-SUFFIX,sora.com
+# v2fly/domain-list-community openai 补充官方域名
+DOMAIN-SUFFIX,chat.com
+DOMAIN-SUFFIX,searchgpt.com
+DOMAIN-SUFFIX,crixet.com
+DOMAIN-SUFFIX,oaistatsig.com
+DOMAIN-SUFFIX,openai.org
+DOMAIN-SUFFIX,openaimerge.com
+DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net
+DOMAIN,openaiassets.blob.core.windows.net
+# OpenAI 自有网段与 ASN（ARIN OOL-15，替代上游过时的 DO/Vultr 规则）
+IP-CIDR,199.47.142.0/23,no-resolve
+IP-CIDR,48.100.0.0/15,no-resolve
+IP-CIDR,64.205.229.0/24,no-resolve
+IP-CIDR6,2604:f20::/28,no-resolve
+IP-ASN,401518,no-resolve
+IP-ASN,401864,no-resolve
