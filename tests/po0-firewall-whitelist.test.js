@@ -1,13 +1,14 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 const { runScript } = require("./helpers/surge-harness");
 
 const SCRIPT = path.join(__dirname, "../surge-scripts/po0-firewall-whitelist.js");
 const TOKEN = "pgnfw_synthetic0secret0token";
-const BASE = "https://192.0.2.20/api/firewall/" + TOKEN;
+const BASE = "https://192.0.2.21/api/firewall/" + TOKEN;
 const OFFICE = "203.0.113.0/24";
 const HOME = "198.51.100.0/24";
 const PHONE = "192.0.2.0/24";
@@ -49,8 +50,15 @@ function checkResult(result) {
   assert.doesNotMatch(JSON.stringify([result.doneValue, result.notifications, result.logs]), /synthetic0secret/);
   for (const request of result.requests) {
     assert.equal(request.timeout, 15);
+    assert.equal(request.policy, "DIRECT");
   }
 }
+
+test("模块为加速 API 的 IP 配置精确直连规则", () => {
+  const modulePath = path.join(__dirname, "../surge-modules/po0-firewall-whitelist.sgmodule");
+  const lines = fs.readFileSync(modulePath, "utf8").split(/\r?\n/);
+  assert.ok(lines.includes(`IP-CIDR,${new URL(BASE).hostname}/32,DIRECT,no-resolve`));
+});
 
 test("按 SSID 槽位写入并显示 /24 出口", async () => {
   const result = await run(sequence(status(OFFICE, [[PHONE, 0], [HOME, 1], [OFFICE, 2]])));
