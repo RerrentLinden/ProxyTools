@@ -39,7 +39,7 @@
 
 var INLINE_TOKENS = "";
 
-var API_BASE = "https://192.0.2.20/api/firewall/"; // + <token> [+ "/add"]
+var API_BASE = "https://192.0.2.21/api/firewall/"; // + <token> [+ "/add"]
 var REQUEST_TIMEOUT = 15; // 秒
 var RETRY_DELAYS_MS = [3000, 8000]; // 可重试失败后的等待时间，长度即重试次数
 var STORE_PREFIX = "po0_fw_";
@@ -83,6 +83,8 @@ function httpRequest(method, opts) {
         }
       );
     } else if (isSurgeLike) {
+      // 远程脚本可能先于模块的 IP 规则更新，加白与回查都要走真实出口。
+      if (typeof $environment !== "undefined" && $environment["surge-version"]) opts.policy = "DIRECT";
       var fn = method === "POST" ? $httpClient.post : $httpClient.get;
       fn(opts, function (error, response, body) {
         if (error) resolve({ error: String(error) });
