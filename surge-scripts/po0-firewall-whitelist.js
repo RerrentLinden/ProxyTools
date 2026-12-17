@@ -30,6 +30,9 @@
  *   POST 与 GET 各自的全部重试：2 ×（3 × REQUEST_TIMEOUT + 3 + 8）秒。
  * - 蜂窝（主接口 pdp_ip*）写入的网段做 📶 标记，面板同时显示网络类型。
  *
+ * 加速接口：在 api_ip 中填写 PO0 后台加速链接的 IPv4，不含协议、端口和路径。
+ * 不支持脚本参数的客户端可在本机存储 po0fw_api_ip。
+ *
  * token 来源（优先级从高到低）：
  * 1. argument: tokens=<pgnfw_xxx>[@槽位],<pgnfw_yyy>（Surge/Loon/Stash 模块参数）
  * 2. 持久化存储 key "po0fw_tokens"（Quantumult X 等不支持参数的客户端，
@@ -39,7 +42,6 @@
 
 var INLINE_TOKENS = "";
 
-var API_BASE = "https://43.142.1.200/api/firewall/"; // + <token> [+ "/add"]
 var REQUEST_TIMEOUT = 15; // 秒
 var RETRY_DELAYS_MS = [3000, 8000]; // 可重试失败后的等待时间，长度即重试次数
 var STORE_PREFIX = "po0_fw_";
@@ -83,8 +85,11 @@ function httpRequest(method, opts) {
         }
       );
     } else if (isSurgeLike) {
-      // 远程脚本可能先于模块的 IP 规则更新，加白与回查都要走真实出口。
-      if (typeof $environment !== "undefined" && $environment["surge-version"]) opts.policy = "DIRECT";
+      // 只让加白和回查走真实出口，不改写其他应用的分流规则。
+      if (typeof $environment !== "undefined" && $environment["surge-version"]) {
+        opts.policy = "DIRECT";
+        opts["auto-redirect"] = false;
+      }
       var fn = method === "POST" ? $httpClient.post : $httpClient.get;
       fn(opts, function (error, response, body) {
         if (error) resolve({ error: String(error) });
@@ -167,6 +172,18 @@ function detectNetwork() {
     // 其它客户端可能不支持 $network，统一走陌生网络配置。
   }
   return { kind: "unknown", key: "unknown", label: "陌生网络", cellular: false };
+}
+
+function parseApiBase(value) {
+  var ip = String(value || "").trim();
+  if (!ip) throw new Error("请更新模块并在 api_ip 填写 PO0 后台加速链接中的 IPv4 地址");
+  var parts = ip.split(".");
+  if (parts.length !== 4 || parts.some(function (part) {
+    return !/^(0|[1-9][0-9]{0,2})$/.test(part) || Number(part) > 255;
+  })) {
+    throw new Error("api_ip 只能填写 IPv4 地址，不含协议、端口或路径");
+  }
+  return "https://" + ip + "/api/firewall/";
 }
 
 function parseSlot(value, name) {
@@ -329,7 +346,7 @@ function normalizeStatus(data) {
 
 function apiCall(token, slot) {
   // token 走 URL 路径，命中 /add 即把当前出口网段加白；带 slot 则钉固定槽位
-  var url = API_BASE + encodeURIComponent(token) + "/add";
+  var url = apiBase + encodeURIComponent(token) + "/add";
   if (slot !== null && slot !== undefined && slot !== "") {
     url += "?slot=" + encodeURIComponent(slot);
   }
@@ -347,7 +364,7 @@ function apiCall(token, slot) {
 // 已加白就照常算成功，并标记 conflict 供面板提示实际槽位。
 function resolveRejected(token, addData) {
   var reason = serverMessage(addData) || "当前网段可能已在其它槽位";
-  return requestWithRetry("GET", API_BASE + encodeURIComponent(token)).then(function (r) {
+  return requestWithRetry("GET", apiBase + encodeURIComponent(token)).then(function (r) {
     var data = r.error ? null : parseJson(r.body);
     if (r.error || r.status >= 400 || !isStatusPayload(data)) {
       return { error: "写入被拒（" + reason + "），状态查询失败：" + describeFailure(r, data) };
@@ -432,6 +449,7 @@ function parseTokens(value) {
 }
 
 var args = {};
+var apiBase;
 var slotConfig = null;
 var network = null;
 var networkSlot = null;
@@ -441,6 +459,7 @@ var configError = null;
 try {
   args = getArguments();
   NOTIFICATIONS_ENABLED = parseBoolean(args.notify, "notify", true);
+  apiBase = parseApiBase(typeof $argument === "undefined" ? storeRead("po0fw_api_ip") : args.api_ip);
   slotConfig = parseSlotConfig(args);
   network = detectNetwork();
   networkSlot = selectNetworkSlot(network, slotConfig);

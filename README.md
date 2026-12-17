@@ -22,6 +22,12 @@
 | 机场流量信息 | `https://raw.githubusercontent.com/RerrentLinden/ProxyTools/main/surge-modules/DualAirportinfo.sgmodule` |
 | 签到模块（6 个） | 见 [surge-modules/README.md](surge-modules/README.md) |
 
+## po0 防火墙自动加白
+
+在每台设备的 Surge 模块参数中填写 `tokens` 和 `api_ip`。登录 PO0 产品页，在「防火墙」中点「复制加速防火墙连接」。若链接为 `https://<IPv4>/api/firewall/<token>/add`，`api_ip` 只填其中的 IPv4 地址，`tokens` 填以 `pgnfw_` 开头的令牌。不要分享完整链接。
+
+升级时请同时刷新模块和脚本，保留原有令牌与槽位映射，补填 `api_ip`。地址缺失或格式错误时脚本会提示配置并停止请求。加白与状态查询都由 Surge 直连，地址变更后只需修改本机参数。
+
 ## 分流规则集
 
 Surge：`RULE-SET,https://raw.githubusercontent.com/RerrentLinden/ProxyTools/main/surge-rules/<名称>.list,<策略>,no-resolve`
